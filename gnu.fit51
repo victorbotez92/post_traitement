@@ -1,0 +1,10 @@
+se xti 10
+f(x)=a*x + b
+p 'fort.51' u 1:(log($6)) w l
+paus -1
+fit [u:v] f(x) 'fort.51' u 1:(log($6)) via a,b
+a0=a
+b0=b
+print 'a,b ='
+print a0,b0
+p 'fort.51' u 1:(log($6)) w l,f(x) w l

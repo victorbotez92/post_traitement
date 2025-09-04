@@ -1,0 +1,22 @@
+#!/bin/bash
+### to run the script 
+##$ ./mv_output output_dir 
+# This script moves all the vtu, vtks, fort.*, e_c*, suites... and copies the data and time_averag_info to  
+# the target_dir.
+target_dir=$1
+echo 'Moving *.vtu,*.pvd, fort.*,out, suite_maxwell_S00*,anemometre*, and copy data to: ' $target_dir
+mkdir     $target_dir/vtks
+mv *.vtu  $target_dir/vtks
+mv *.pvd  $target_dir/vtks
+mv fort.* $target_dir 
+mv out    $target_dir
+mv suite_ns_* $target_dir
+mv suite_VKS_* $target_dir
+mv suite_maxwell_* $target_dir
+mv anemometre* $target_dir
+mv e_c* $target_dir
+mv norme_comp_* $target_dir
+cp time_average_info $target_dir
+cp data   $target_dir
+echo 'Done'
+

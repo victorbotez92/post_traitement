@@ -1,0 +1,12 @@
+se grid
+set xlab 'Time'
+se ylab 'DRMHD at l=0'
+p 'fort.75' u 1:33 ti 'Tub' w l,'' u 1:34 ti 'Dsigma' w l,'' u 1:32 ti 'Mmu' w l
+pause -1
+p 'fort.75' u 1:38 ti 'Dsigmabar' w l,'' u 1:37 ti 'Dmusigma' w l,'' u 1:35 ti 'Db' w l,'' u 1:36 ti 'DmuT' w l
+pause -1
+se ylab 'DRMHD at l=eta'
+p 'fort.75' u 1:53 ti 'Tub' w l,'' u 1:54 ti 'Dsigma' w l,'' u 1:52 ti 'Mmu' w l, 'fort.75' u 1:58 ti 'Dsigmabar' w l,'' u 1:57 ti 'Dmusigma' w l,'' u 1:55 ti 'Db' w l,'' u 1:56 ti 'DmuT' w l
+pause -1
+se ylab 'DRMHD at l=16xeta'
+p 'fort.75' u 1:73 ti 'Tub' w l,'' u 1:74 ti 'Dsigma' w l,'' u 1:72 ti 'Mmu' w l, 'fort.75' u 1:78 ti 'Dsigmabar' w l,'' u 1:77 ti 'Dmusigma' w l,'' u 1:75 ti 'Db' w l,'' u 1:76 ti 'DmuT' w l

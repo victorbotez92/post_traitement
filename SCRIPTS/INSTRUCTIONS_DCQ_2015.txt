@@ -1,0 +1,179 @@
+
+------------------------------------------------------------------------------------------------
+------------------------------------------------------------------------------------------------
+------------------------------------------------------------------------------------------------
+General Info: 
+
+--I put  comments in  condlim.f90 of what exactly each function is supposed to do and info about how to set parameters in the data file
+--This code has been done to work in ***SFEMaNSv2.6 ONLY***. 
+--The major change in this new version from v2.5 is  that B is now also saved in the suite_maxwell* file. So, suite_maxwell* files made by previous versions of SFEMaNS are NOT compatible anymore. 
+--The mesh_interpolation  program work also with B now.
+--This code works for both VKS NST and VKS MHD.
+--It has been sucesfully tested for NST.
+--Still testing for MHD.
+--Please see the section of how to restart things for this particular VKS application at the end of this document.
+
+
+
+03/16/2015
+Daniel CQ. 
+
+------------------------------------------------------------------------------------------------------
+-------------------------------------------------------------------------------------------------------
+-------------------------------------------------------------------------------------------------------
+Output data
+
+--For Velocity--
+
+Here is some info of the data this code is printing in fort.* Please see also the definitions of these quantities in page #2 of my report (this is attached in the email)
+
+
+0) For time averages quantities, the frequency of how they are averaged  are set in the flag:
+  '===Frequency to write energies'
+   in the data file
+
+1) The file fort.11 has: div(u) , div(u)/norm_H1(u)
+
+
+2) At the beginning of fort.97 it is printed what we are saving:
+
+   #t,t_average_counter,kin_e(un),kin_e(bar{u}),delta(t), URMS(t),URMS(t)/Vmax, time_average_kin_energy,*helicity(t)*
+
+Note: when the simulation finishes it prints at the end
+  **Final: t,time_average_counter,kin_e(bar{u}),delta, URMS,URMS/Vmax: 
+
+  the ONLY important quantity here is  DELTA. 
+
+
+
+3) At the beginning of fort.86 it is printed what we are saving: 
+
+  #time,time_average_counter,rav_polo(un),rav_toro(un),rav_gamma(un),rav_polo(bar{u}),rav_toro(bar{u}),rav_gamma(bar{u})
+
+
+  Note: All those are the Ravelet's definition of the instatenous and averaged  poloidal,toroidal, and gamma components
+
+4) Anenometers and e_c_u* (energies of u per mode)
+
+5) At the beginning of fort.86 it is printed what we are saving: 
+ #t, time_avg_cnt, z_T_bot(times 2pi), z_T_top(times 2pi), z_T_mean(times 2pi): 
+
+ the torque of the bottom propeller, top propeller and the average of the abs( z_T_bot) and abs( z_T_bot). I put "times 2pi" to remain me myself this is computed correctly, because it was not before.
+
+
+6) At the beginning of fort.98 it is printed what we are saving:
+ #t, Kinetic energy, Poloidal/Toroidal, En_r, En_t, En_z
+ those are the usual poloidal and toroidal components (using all the modes, not just mode 0 as Ravelet)
+
+
+7) Here is also included sub_ns_with_velocity.f90. The only difference with the original file of SFEMaNS_v2.6 is that it computes
+the torque and save it in fort.88. This is completely application dependent.
+
+
+
+------For B-----
+
+1) At the beginning of fort.51 it is printed what we are saving:
+  #t,div(Bn),div(Bn)/L2(Bn),L2(Bn),L2(Hn),Magnetic energy,helicty(t)
+
+2) norme_comp_h_* (something that Caroline needs..) and e_c_h* (energies of h per mode)
+
+------------------------------------------------------------------------------------------------------
+-------------------------------------------------------------------------------------------------------
+-------------------------------------------------------------------------------------------------------
+Restarting
+
+1) As mention before B is now saved in the suite_maxwell* file. This is gonna help us to restart MHD and Maxwell applications for the VKS setting without having stability issues when mu depends on theta. But  suite_maxwell* files made by previous versions of SFEMaNS are NOT compatible anymore. 
+
+2) Since we are saving averages in the velocity, we will need to have the option of restarting  the averaged data.
+
+  The flag:
+
+  '===Frequency to write time avg restart file'
+
+  as it says sets the frequency to save restart file for u averaged. Usually should be  the same frequency as  the flag
+  '===Frequency to write restart file'
+
+  The name of the output file is
+ 
+  suite_VKS_ns_S*_I*.*
+
+  If we want to restart a simulation using time averages we first need to set the flag:
+
+  '===Read time average info? (true/false)'
+
+  to true (default is false). Also we need to create a file named 'time_average_info' which will have the last value of the last iteration  of some quantities computed  and printed in the  fort.97 of the previous simulation. For instance, lets say we have run a simulation and the fort.97 has:
+
+ ------------------------------------------------------------------------------------------------------------------
+   #t,t_average_counter,kin_e(un),kin_e(bar{u}),delta(t), URMS(t),URMS(t)/Vmax, time_average_kin_energy,*helicity(t)*
+ 
+  0.200              1  9.879E-002  9.879E-002   1.000       0.250       0.334       9.879E-002  9.908E-003
+.....
+....
+   1.19              6  0.1404      0.1200       1.1704       0.2786     0.3715       0.1223       3.3207E-002
+   1.39              7  0.1452      0.1230       1.1802       0.2822     0.3763       0.1256       3.3937E-002
+ **Final: t,time_average_counter,kin_e(bar{u}),delta, URMS,URMS/Vmax: 
+   1.569             7  0.1230       1.0213      0.2822       0.3763  
+ ------------------------------------------------------------------------------------------------------------------
+ 
+then, the time_average_info file should have:
+------------------------------------------------------------------------------------------------------------------
+===Time average counter
+7
+===Average Kinetic Energy
+0.1256  
+===URMS
+0.2822
+------------------------------------------------------------------------------------------------------------------
+Observe we have put the info of iteration t=1.39, and  we have neglected everything that is  in the **Final section.
+
+
+We can now restart our simulation as usual. That is renaming suite_VKS_ns_S[0-9][0-9][0-9][0-9]_I*.my_mesh to  suite_VKS_ns_S[0-9][0-9][0-9][0-9].my_mesh, doing the similar for suite_ns* and suite_maxwell*.
+
+=============================================================================================================
+How to save all the files.
+   
+
+Since we have lots of output files, I made a script called 'mv_output' to automatically  save all the outputs. 
+The user have to give the name of directory she/he wants to moved all the outputs. 
+So, I usually run simulations like this:
+
+#I saved all the SFEMaNS printing output to the 'out' file
+$ mpirun -np 64 ./a.exe &>out &
+# Then when SFEMaNS finishes, I create a directory to move all the output files
+$ mkdir output_dir
+#Now I run the  the script
+$ ./mv_output output_dir
+# This script moves all the vtu, vtks, fort.*, e_c*, suites... and copies the data and time_averag_info to 
+# the target_dir. You can see what is inside the output script
+$ cat mv_output
+-------------------------------------------------------------------------------------------------------
+#!/bin/bash
+target_dir=$1
+echo 'Moving *.vtu,*.pvd, fort.*,out, suite_maxwell_S00*,anemometre*, and copy data to: ' $target_dir
+mkdir     $target_dir/vtks
+mv *.vtu  $target_dir/vtks
+mv *.pvd  $target_dir/vtks
+mv fort.* $target_dir 
+mv out    $target_dir
+mv suite_ns_* $target_dir
+mv suite_VKS_* $target_dir
+mv suite_maxwell_* $target_dir
+mv anemometre* $target_dir
+mv e_c* $target_dir
+mv norme_comp_* $target_dir
+cp time_average_info $target_dir
+cp data   $target_dir
+echo 'Done'
+-------------------------------------------------------------------------------------------------------
+
+
+Hope all these instrcutions were clear. 
+
+
+
+
+
+
+
+

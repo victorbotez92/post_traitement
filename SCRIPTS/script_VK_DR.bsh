@@ -1,0 +1,57 @@
+#!/bin/bash
+
+filename="data"
+
+dirhere=$(pwd)
+
+
+echo "RUN DIRECTORY : "$dirhere
+
+list_dir=$(find . -name "$filename" -exec dirname {} \; )
+##list_dir=$(ls -d tfin*_mod8)
+echo $list_dir
+
+for dir_name in $list_dir
+do 
+   cd $dir_name
+   echo $(pwd)
+
+rm -f *exe
+rm -f QRW_S*
+##tar -cvf PVD.tar *pvd *vtu
+##rm -rf *pvd *vtu
+##gzip PVD.tar
+tar -cvf PDF_dis_vel.tar vel_* weight_S* dissipation_S*
+rm -rf vel_* weight_S* dissipation_S*
+gzip PDF_dis_vel.tar
+tar -cvf suite_ns.tar suite_ns_*I*
+rm -f suite_ns_*I*
+gzip suite_ns.tar
+tar -cvf suite_VKS_ns.tar suite_VKS_ns*_I*
+rm -f suite_VKS_ns*_I*
+gzip suite_VKS_ns.tar
+tar -cvf suite_DR.tar suite_DR_nDR*
+rm -f suite_DR_nDR*
+gzip suite_DR.tar
+tar -cvf fort_file.tar fort.*
+gzip fort_file.tar
+rm -f fort.*
+tar -cvf energy_u.tar e_c_u*
+gzip energy_u.tar
+rm -f e_c_u*
+tar -cvf anemo.tar anemometre*
+rm -f anemometre*
+gzip anemo.tar
+tar -cvf norme_comp.tar norme_comp_*
+rm -f norme_comp_*
+gzip norme_comp.tar
+tar -cvf coef_DRM.tar DRM_coef*
+rm -f DRM_coef*
+gzip coef_DRM.tar
+
+   cd $dirhere
+
+done
+
+exit
+

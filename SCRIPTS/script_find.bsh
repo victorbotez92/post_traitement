@@ -1,0 +1,5 @@
+#!/bin/bash
+
+filename="ANEMO"
+list_dir=$(find . -name "$filename" -exec dirname {} \; )
+echo $list_dir

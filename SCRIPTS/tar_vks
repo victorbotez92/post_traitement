@@ -1,0 +1,46 @@
+tar -cvf plot_penal.tar penal_1*
+rm -f penal_1*
+gzip plot_penal.tar
+tar -cvf plot_vel.tar Vel*
+gzip plot_vel.tar
+rm -f Vel*
+tar -cvf plot_vn.tar Vn*
+rm -f Vn*
+gzip plot_vn.tar
+tar -cvf plot_pre.tar Pressure*
+rm -f Pressure*
+gzip plot_pre.tar
+tar -cvf suite_ns.tar suite_ns_*I*
+rm -f suite_ns_*I*
+gzip suite_ns.tar
+tar -cvf suite_VKS.tar suite_VKS*_I*
+rm -f suite_VKS*_I*
+gzip suite_VKS.tar
+tar -cvf fort_file.tar fort.*
+gzip fort_file.tar
+tar -cvf energy_u.tar e_c_u*
+rm -f e_c_u*
+gzip energy_u.tar
+tar -cvf anemo.tar anemometre*
+rm -f anemometre*
+gzip anemo.tar
+tar -cvf norme_comp.tar norme_comp_*
+rm -f norme_comp_*
+gzip norme_comp.tar
+tar -cvf plot_u_fluc.tar u_fluctmode_0*
+rm -f u_fluctmode_0*
+gzip plot_u_fluc.tar
+tar -cvf plot_time_avg_u.tar time_average_u*
+rm -f time_average_u*
+gzip plot_time_avg_u.tar
+tar -cvf plot_time_avg_p.tar time_average_p*
+rm -f time_average_p*
+gzip plot_time_avg_p.tar
+ls
+tar -cvf plot_mag.tar Mag*
+gzip plot_mag.tar
+rm -f Mag*
+tar -cvf energy_m.tar e_cm*
+rm -f e_cm_*
+gzip energy_m.tar
+ls

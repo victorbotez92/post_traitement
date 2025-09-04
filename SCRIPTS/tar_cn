@@ -1,0 +1,14 @@
+tar -cvf plot_vel.tar Vel*
+tar -cvf plot_level.tar Level*
+tar -cvf plot_mag.tar Mag*
+rm -f Level* Vel* Dens* Mag*
+gzip plot_vel.tar
+gzip plot_level.tar
+gzip plot_mag.tar
+tar -cvf fort_file.tar fort.*
+gzip fort_file.tar
+tar -cvf energy_u.tar e_c_u*
+tar -cvf energy_m.tar e_cm*
+gzip energy_u.tar
+gzip energy_m.tar
+ls

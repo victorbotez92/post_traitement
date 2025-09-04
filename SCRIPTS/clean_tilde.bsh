@@ -1,0 +1,22 @@
+#!/bin/bash
+
+# FIND AND DISPLAY
+find . -name "*~" -type f
+find . -name "#*" -type f
+find . -name ".o" -type f
+find . -name ".mod" -type f
+find . -name "*.tar" -type f
+find . -name "*.pvd" -type f
+find . -name "*.vtu" -type f
+
+
+# DELETE
+#find . -name "*~" -type f -delete
+#find . -name "#*" -type f -delete
+#find . -name ".o" -type f -delete
+#find . -name ".mod" -type f -delete
+#find . -name "*.tar" -type f -delete
+#find . -name "*.pvd" -type f -delete
+#find . -name "*.vtu" -type f -delete
+# en interactif : find "*.pvd" -type f -delete
+# en interactif : find "*.vtu" -type f -delete

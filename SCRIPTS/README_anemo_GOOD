@@ -1,0 +1,28 @@
+30/07/2020
+
+in TEST: 
+1) mkdir BILAN_anemo
+2) ~/SCRIPTS/script_anemo.sh
+3) $WORK/POST_TRAITEMENT/calc_anem_phys_PETSC/noheader_calc_anem_phys_u.exe
+
+anemo_V_0_0
+#Anemometre pour le champ de vitesse
+#Coordonnees des points :    
+# point    1   : r=  0.00000E+00  ; z =  -0.99597E-02
+# point    2   : r=  0.00000E+00  ; z =  -0.49798E-02
+# point    3   : r=  0.50400E-02  ; z =  -0.10006E-01
+# point    4   : r=  0.49795E-02  ; z =  -0.49406E-02
+# point    5   : r=  0.10010E-01  ; z =  -0.98832E-02
+# point    6   : r=  0.10000E-01  ; z =  -0.49708E-02
+
+
+
+anemo_V_1_0
+#Anemometre pour le champ de vitesse
+#Coordonnees des points :    
+# point    1   : r=  0.00000E+00  ; z =   0.49798E-02
+# point    2   : r=  0.00000E+00  ; z =   0.99597E-02
+# point    3   : r=  0.49795E-02  ; z =   0.49406E-02
+# point    4   : r=  0.50400E-02  ; z =   0.10006E-01
+# point    5   : r=  0.10000E-01  ; z =   0.49708E-02
+# point    6   : r=  0.10010E-01  ; z =   0.98832E-02

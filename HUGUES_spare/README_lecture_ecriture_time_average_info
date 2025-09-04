@@ -1,0 +1,12 @@
+apres un job, cela prepare le time average info pour le job suivant.
+
+0) faire make
+ou gfortran *f90 et changer le nom en *.out
+
+1) Se mettre ds le répertoire qui vient de finir le run APRES lui avoir changé de nom : tfin_10!
+
+2) taper: /linkhome/rech/genlim01/rnor522/POST_TRAITEMENT/HUGUES/maj_time_average_info.sh -I numero_suite_de_reprise
+
+sortie : time_average_info_new A VERIFIER
++ changement ds job.sh
+rq : utilise des fichiers toto1  toto2 toto3

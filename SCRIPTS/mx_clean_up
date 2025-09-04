@@ -1,0 +1,1 @@
+tar -cvf energy_m.tar e_cm* ; rm -f e_cm* ; tar -cvf plot_mag.tar Mag*; rm -f Mag*; gzip energy_m.tar plot_mag.tar

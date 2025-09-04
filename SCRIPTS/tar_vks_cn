@@ -1,0 +1,22 @@
+rm -f a.exe
+tar -cvf suite_ns.tar suite_ns_*I*
+rm -f suite_ns_*I*
+gzip suite_ns.tar
+tar -cvf suite_VKS.tar suite_VKS*_I*
+rm -f suite_VKS*_I*
+gzip suite_VKS.tar
+tar -cvf suite_nsample.tar suite_ns_*nsample*
+rm -f suite_ns_*nsample*
+gzip suite_nsample.tar
+tar -cvf fort_file.tar fort.*
+gzip fort_file.tar
+tar -cvf energy_u.tar e_c_u*
+##rm -f e_c_u*
+gzip energy_u.tar
+tar -cvf anemo.tar anemometre*
+rm -f anemometre*
+gzip anemo.tar
+tar -cvf norme_comp.tar norme_comp_*
+rm -f norme_comp_*
+gzip norme_comp.tar
+ls

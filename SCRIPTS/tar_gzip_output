@@ -1,0 +1,27 @@
+tar -cvf plot_density.tar Dens*
+tar -cvf plot_vel.tar Vel*
+tar -cvf plot_level.tar Level*
+tar -cvf plot_mag.tar Mag*
+rm -f Level* Vel* Dens* Mag*
+gzip plot_density.tar
+gzip plot_vel.tar
+gzip plot_level.tar
+tar -cvf plot_dn.tar Dn*
+gzip plot_mag.tar
+tar -cvf plot_vn.tar Vn*
+tar -cvf plot_ln.tar Ln*
+rm -f Dn* Vn* Ln*
+gzip plot_dn.tar
+gzip plot_vn.tar
+gzip plot_ln.tar
+tar -cvf suite.tar suite_*_I*
+rm -f suite_*
+gzip suite.tar
+tar -cvf fort_file.tar fort.*
+gzip fort_file.tar
+tar -cvf energy_u.tar e_c_u*
+tar -cvf energy_m.tar e_cm*
+rm -f e_c*
+gzip energy_u.tar
+gzip energy_m.tar
+ls

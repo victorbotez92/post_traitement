@@ -1,0 +1,1 @@
+tar -cvf energy_u.tar e_c_u* ; rm -f e_c_u* ; tar -cvf plot_density.tar Dens*; rm -f Dens*; tar -cvf plot_velocity.tar Vel*; rm -f Vel* ; tar -cvf energy_m.tar e_cm* ; rm -f e_cm* ; tar -cvf plot_mag.tar Mag*; rm -f Mag*; gzip energy_m.tar plot_mag.tar ; gzip energy_u.tar plot_density.tar plot_velocity.tar

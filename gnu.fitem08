@@ -1,0 +1,28 @@
+se xti 10
+f(x)=a*x + b
+p 'e_cm_h_0' u 1:(log($2)) w l
+paus -1
+fit [u:v] f(x) 'e_cm_h_0' u 1:(log($2)) via a,b
+a0=a
+b0=b
+print 'a,b ='
+print a0,b0
+p 'e_cm_h_0' u 1:(log($2)) w l,f(x) w l
+#pause -1
+#p 'e_cm_h_1' u 1:(log($2)) w l
+#paus -1
+#fit [u:v] f(x) 'e_cm_h_1' u 1:(log($2)) via a,b
+#a0=a
+#b0=b
+#print 'a,b ='
+#print a0,b0
+#p 'e_cm_h_1' u 1:(log($2)) w l,f(x) w l
+pause -1
+p 'e_cm_h_8' u 1:(log($2)) w l
+paus -1
+fit [u:v] f(x) 'e_cm_h_8' u 1:(log($2)) via a,b
+a0=a
+b0=b
+print 'a,b ='
+print a0,b0
+p 'e_cm_h_8' u 1:(log($2)) w l,f(x) w l

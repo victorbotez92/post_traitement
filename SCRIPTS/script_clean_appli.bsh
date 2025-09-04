@@ -1,0 +1,27 @@
+#!/bin/bash
+
+filename="main.f90"
+
+dirhere=$(pwd)
+
+
+echo "RUN DIRECTORY : "$dirhere
+
+list_dir=$(find . -name "$filename" -exec dirname {} \; )
+echo $list_dir
+
+for dir_name in $list_dir
+do 
+   cd $dir_name
+   echo $(pwd)
+
+   rm -f *~
+   rm -f *.o
+   rm -f *.mod
+   
+   cd $dirhere
+
+done
+
+exit
+

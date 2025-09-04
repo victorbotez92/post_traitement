@@ -1,0 +1,1 @@
+scp Vel_Vort_n_nm1_it17?.tar Vel_Vort_n_nm1_it16?.tar yoshi:/data/SFEMaNS/MY_APPLICATIONS_v5.3/VKS_TM87_PDF_DR/time_resolved_campain/vtu_pvd_files/tar_files/. && rm -f Vel_Vort_n_nm1_it17?.tar Vel_Vort_n_nm1_it16?.tar
