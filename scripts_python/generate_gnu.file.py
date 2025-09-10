@@ -3,6 +3,8 @@
 MF = 100
 import os
 
+script_dir = os.path.dirname(os.path.abspath(__file__))+'/'
+
 def generate_plot_block(start, end, step):
     """Generate one block of plot commands with pause -1"""
     lines = []
@@ -15,7 +17,7 @@ def generate_plot_block(start, end, step):
 
 
 def main():
-    with open(f"../gnu.fileec{MF}", "w") as f:
+    with open(script_dir+f"../gnu.fileec{MF}", "w") as f:
         # First special block (single plot for m=0)
         f.write("p 'e_c_u_0' u 1:2 ti 'Ec(m=0)' w l\n")
         f.write("pause -1\n")
@@ -42,7 +44,7 @@ def main():
 
 if __name__ == "__main__":
     test = True
-    if os.path.exists(f"../gnu.fileec{MF}"):
+    if os.path.exists(script_dir+f"../gnu.fileec{MF}"):
         test = input(f"gnu.fileec{MF} already exists, do you want to replace it? (t/f)")
         if test == 't':
             test = True
