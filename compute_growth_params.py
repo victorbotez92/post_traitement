@@ -9,6 +9,12 @@ def f(x,a,b,w,phi,A):
 def f_expo(x,a,b):
     return np.exp(x*a+b)
 
+def rm_expo_growth(en, times, ind_ti, ind_tf):
+    en_out = en.copy()
+    a_first_guess = np.log(en[ind_tf]/en[ind_ti])/(times[ind_tf]-times[ind_ti])
+    b_first_guess = (np.log(en[ind_ti:ind_tf])-a_first_guess*times[ind_ti:ind_tf]).mean()
+    return en_out/np.exp(a_first_guess*times+b_first_guess)
+
 def find_local_extrema(en,ind_ti,ind_tf):
     ind_local_extrema = []
     x0 = en[ind_ti]
@@ -38,7 +44,6 @@ def initial_guess(ind_local_extrema, times, en):
     
     ind_local_extrema = np.array(ind_local_extrema)
     t_diff = np.diff(times[ind_local_extrema])
-    
     T = np.mean(t_diff)
     w = 2*np.pi/T        
     phi = w*times[ind_local_extrema[0]]
@@ -57,20 +62,12 @@ def initial_guess(ind_local_extrema, times, en):
     c_plus = np.cos(w*cut_times[1:]-phi)
     c_minus = np.cos(w*cut_times[:-1]-phi)
     A = np.mean((c_plus-K*c_minus)/(K-1))
-    # print(A)
     A = np.abs(A)
     # A_times_exp_b = np.mean(cut_en/np.exp(a*cut_times))
     A_times_exp_b = np.abs(np.mean(cut_en/np.exp(a*cut_times)))
 
     b = np.log(A_times_exp_b/A)
 
-    # exp_b_over_two = np.mean(cut_en/np.exp(a*cut_times)*np.cos(w*cut_times-phi))
-    # A = A_times_exp_b/(2*exp_b_over_two)
-    # b = np.log(2*exp_b_over_two)
-    
-    # b = np.log(np.abs(val_i))-a*t_val_i
-    
-    # A = max(1.001,np.mean(en*(np.exp(-a*times-b))-np.cos(w*times-phi)))
     return a,b,w,phi,A
 
 
@@ -92,7 +89,7 @@ def find_fit_expo(f, times, en, ind_ti, ind_tf, path_save):
         plt.legend()
         plt.savefig(path_save+'/error_fit_expo.png')
         plt.close()
-        raise RuntimeError("Optimal parameters not found")
+        raise RuntimeError("Optimal parameters not found for exponential")
     a_opt,b_opt = p_opt
     err = np.concatenate((np.sqrt(np.diag(m_cor)),np.array([0,0,0])))
     return a_opt,b_opt,0,0,0,err
@@ -174,8 +171,8 @@ def fit_en_data(list_dir,path_save,col_t = 0,col_E = 5,from_SFEMaNS=True):
             for i,elm in enumerate(raw_data):
                 times[i] = float(elm[0])
                 en[i] = float(elm[1])
-            print(f'doing {title}. Type in the Rm')
-            Rm = float(input())
+            #print(f'doing {title}. Type in the Rm')
+            Rm = float(input(f"doing {title}. Type in the Rm \n"))
             times *= Rm
             
         
@@ -192,26 +189,31 @@ def fit_en_data(list_dir,path_save,col_t = 0,col_E = 5,from_SFEMaNS=True):
         tf = np.max(times)
         ind_tf = np.argmin(np.abs(times-tf))-1
         
-        # print('initial time for fit:')
-        # ti = float(input())
-
         bool_try = True
         while bool_try:
             
             
             ind_ti = np.argmin(np.abs(times-ti))
-                       
-            ind_local_extrema = find_local_extrema(en,ind_ti,ind_tf)
+            en_no_expo = rm_expo_growth(en, times, ind_ti, ind_tf)           
+            ind_local_extrema = find_local_extrema(en_no_expo,ind_ti,ind_tf)
 
             try:
-                if not (len(ind_local_extrema) > 1):
-                    print('WARNING: there is no local extremum')
-                    try:
-                        a_opt,b_opt,w_opt,phi_opt,A_opt,err = find_fit_derivative(f, times, en, ind_ti, ind_tf, path_save)
-                    except IndexError:
-                        a_opt,b_opt,w_opt,phi_opt,A_opt,err = find_fit_expo(f, times, en, ind_ti, ind_tf, path_save)
+                a_opt,b_opt,w_opt,phi_opt,A_opt,err = find_fit_expo(f, times, en, ind_ti, ind_tf, path_save)
+                if np.abs(err[0]/a_opt) > 2e-4:
+                    print(f"Exponential fit not satisfactory for {title}")
+                    if not (len(ind_local_extrema) > 1):
+                        print('WARNING: there is no local extremum')
+                        try:
+                            a_opt,b_opt,w_opt,phi_opt,A_opt,err = find_fit_derivative(f, times, en, ind_ti, ind_tf, path_save)
+                            print(f"Oscillatory fit for derivative satisfactory for {title}")
+                        except IndexError:
+                            a_opt,b_opt,w_opt,phi_opt,A_opt,err = find_fit_expo(f, times, en, ind_ti, ind_tf, path_save)
+                            print(f"Exponential fit unfortunately is the best for {title} though data is oscillatory")
+                    else:
+                        print(f"Oscillatory fit satisfactory for {title}")
+                        a_opt,b_opt,w_opt,phi_opt,A_opt,err = find_fit(f, ind_local_extrema, times, en, ind_ti, ind_tf, path_save)
                 else:
-                    a_opt,b_opt,w_opt,phi_opt,A_opt,err = find_fit(f, ind_local_extrema, times, en, ind_ti, ind_tf, path_save)
+                    print(f'Exponential fit satisfactory for {title}')
                 bool_try = False
             except RuntimeError:
                 print('Time-window was non-conclusive, try with another initial time (type -1 to stop)')
