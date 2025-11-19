@@ -1,0 +1,20 @@
+vtu_to_png:
+	converts a series of vtus into pngs given a single state.pvsm. This script must be executed with the command pvbatch
+	
+		pvds/vtus and state.pvsm must be put in directory "top"
+
+		it_ini/it_fin => starting and ending iterations
+	
+		dir_in_template => directory at which state.pvsm points initially (can be '.')
+		pvd_from_template_pvsm => name of .pvd file on which state.pvsm is based initially
+		vtu_string => chain of characters such that the code will iterate over the f"{vtu_string}{iteration}.pvd"
+		path_out => self-explanatory
+		str_out => outputs are f"{str_out}_{iteration}.png"
+
+		WHEN IMPORTING pvds and vtus: define the function raw_string as done in the example
+
+png_to_mp4:
+	combine all created png files into a movie
+
+
+		
